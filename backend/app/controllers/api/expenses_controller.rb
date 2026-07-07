@@ -44,12 +44,13 @@ class Api::ExpensesController < ApplicationController
   private
 
   def expense_params
-    params.require(:expense).permit(:description, :amount, :category_id, :date)
+    params.require(:expense).permit(:description, :amount, :category_id, :date).merge(payer_name: "Jr Tahud")
   end
 
   def format_expense(expense)
     {
       id: expense.id,
+      payer_name: expense.payer_name,
       description: expense.description,
       amount: expense.amount.to_f,
       category: expense.category.name,
