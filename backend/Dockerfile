@@ -7,9 +7,15 @@ FROM ruby:$RUBY_VERSION-slim
 # Rails app lives here
 WORKDIR /rails
 
-# Install base packages
+# Install base packages (Combined for efficiency)
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential ca-certificates default-mysql-client default-libmysqlclient-dev git && \
+    apt-get install --no-install-recommends -y \
+    build-essential \
+    libyaml-dev \
+    ca-certificates \
+    default-mysql-client \
+    default-libmysqlclient-dev \
+    git && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Install application gems
