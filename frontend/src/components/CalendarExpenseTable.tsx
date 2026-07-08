@@ -130,9 +130,12 @@ export function CalendarExpenseTable({
           </tr>
         </thead>
         <tbody>
-          {currentExpenses.map((expense) => (
+          {currentExpenses.map((expense, index) => (
             <tr key={expense.id}>
-              <td style={tdStyle}>{formatDate(new Date(expense.date))}</td>
+              <td style={tdStyle}>
+                {formatDate(new Date(expense.date))}
+                {index === 0 && <span style={{ color: "green", fontWeight: "bold" }}>  (New)</span>}
+              </td>
               <td style={tdStyle}>{expense.description}</td>
               <td style={tdStyle}>
                 <span

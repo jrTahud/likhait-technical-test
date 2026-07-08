@@ -111,6 +111,8 @@ expense_templates = {
   ]
 }
 
+payers = ['John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Lee', 'Emily Chen']
+
 # Start date: January 1, 2024
 # End date: February 18, 2026
 start_date = Date.new(2024, 1, 1)
@@ -141,16 +143,34 @@ while current_date <= end_date
       amount += rand(0..99) / 100.0
 
       # Create the expense with created_at set to the date
-      Expense.create!(
-        description: template[:description],
-        amount: amount,
-        category: category,
-        date: current_date,
-        created_at: current_date,
-        updated_at: current_date
-      )
+      # Expense.create!(
+      #   description: template[:description],
+      #   amount: amount,
+      #   category: category,
+      #   date: current_date,
+      #   created_at: current_date,
+      #   updated_at: current_date
+      # )
 
-      expense_count += 1
+      # expense_count += 1
+
+      begin
+        Expense.create!(
+          description: template[:description],
+          amount: amount,
+          category: category,
+          date: current_date,
+          payer_name: payers.sample,
+          created_at: current_date,
+          updated_at: current_date
+        )
+
+        expense_count += 1
+      rescue ActiveRecord::RecordInvalid => e
+        puts "FAILED to create expense: #{e.record.errors.full_messages}"
+        # This will show you exactly what column/validation failed
+        break 
+      end
 
       # Print progress every 100 expenses
       if expense_count % 100 == 0
