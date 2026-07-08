@@ -4,8 +4,7 @@
 
 import React from "react";
 import { CategoryFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
-import { TextField, SelectBox, Button } from "../vibes";
+import { TextField, Button } from "../vibes";
 import { useCategoryForm } from "../hooks/useCategoryForm";
 
 interface CategoryFormProps {
