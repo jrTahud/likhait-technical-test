@@ -109,10 +109,23 @@ export function ExpenseForm({
         label="Date"
         type="date"
         value={formData.date}
-        onChange={(e) => handleChange("date", e.target.value)}
+        onChange={(e) => {
+          const value = e.target.value;
+          const today = new Date().toISOString().split("T")[0];
+          // trigger error if date is > today/current date
+          if (value > today) {
+            handleChange("date", value);
+            errors.date = "You can't have spent money on a future date";
+          } else {
+            handleChange("date", value);
+            errors.date = undefined;
+          }
+        }}
         error={errors.date}
         fullWidth
         required
+        // set max date to today/current date to disable future dates selection
+        max={new Date().toISOString().split("T")[0]}
       />
 
       <div style={buttonGroupStyle}>
