@@ -2,9 +2,10 @@
  * Form component for adding/editing expenses
  */
 
-import React from "react";
+import React , { useState, useEffect } from "react";
 import { ExpenseFormData } from "../types";
-import { EXPENSE_CATEGORIES } from "../constants/categories";
+// import { EXPENSE_CATEGORIES } from "../constants/categories";
+import { fetchCategories } from "../services/api";
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 
@@ -21,6 +22,13 @@ export function ExpenseForm({
   onCancel,
   submitLabel = "Add Expense",
 }: ExpenseFormProps) {
+
+  const [categories, setCategories] = useState<string[]>([]);
+
+  useEffect(() => {
+    fetchCategoriesData();
+  }, []);
+
   const { formData, errors, isSubmitting, handleChange, handleSubmit } =
     useExpenseForm({
       initialData,
@@ -37,9 +45,27 @@ export function ExpenseForm({
     display: "flex",
     gap: "0.5rem",
     marginTop: "0.5rem",
+  }; 
+
+   //fetch categories from the backend and set them in the state
+  const fetchCategoriesData = async () => {
+    try {
+      const data = await fetchCategories();
+
+      let sorted = data.sort((a, b) => a.id - b.id);
+
+      sorted = sorted.filter((c) => c.name !== "Other").concat(
+        sorted.filter((c) => c.name === "Other")
+      );
+
+      const names = sorted.map((c) => c.name);
+      setCategories(names);
+    } catch (error) {
+      console.error("Error fetching categories:", error);
+    }
   };
 
-  const categoryOptions = EXPENSE_CATEGORIES.map((category) => ({
+  const categoryOptions = categories.map((category) => ({
     value: category,
     label: category,
   }));
@@ -83,10 +109,23 @@ export function ExpenseForm({
         label="Date"
         type="date"
         value={formData.date}
-        onChange={(e) => handleChange("date", e.target.value)}
+        onChange={(e) => {
+          const value = e.target.value;
+          const today = new Date().toISOString().split("T")[0];
+          // trigger error if date is > today/current date
+          if (value > today) {
+            handleChange("date", value);
+            errors.date = "You can't have spent money on a future date";
+          } else {
+            handleChange("date", value);
+            errors.date = undefined;
+          }
+        }}
         error={errors.date}
         fullWidth
         required
+        // set max date to today/current date to disable future dates selection
+        max={new Date().toISOString().split("T")[0]}
       />
 
       <div style={buttonGroupStyle}>

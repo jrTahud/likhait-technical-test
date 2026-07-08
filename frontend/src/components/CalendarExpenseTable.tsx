@@ -107,6 +107,11 @@ export function CalendarExpenseTable({
     gap: "0.5rem",
   };
 
+  const tdSpanStyle: React.CSSProperties = {
+     color: COLORS.yellowGreen.yg05,
+     fontWeight: "bold",
+  };
+
   if (expenses.length === 0) {
     return (
       <div style={tableStyle}>
@@ -130,9 +135,12 @@ export function CalendarExpenseTable({
           </tr>
         </thead>
         <tbody>
-          {currentExpenses.map((expense) => (
+          {currentExpenses.map((expense, index) => (
             <tr key={expense.id}>
-              <td style={tdStyle}>{formatDate(new Date(expense.date))}</td>
+              <td style={tdStyle}>
+                {formatDate(new Date(expense.date))}
+                {index === 0 && <span style={tdSpanStyle}>  (New)</span>}
+              </td>
               <td style={tdStyle}>{expense.description}</td>
               <td style={tdStyle}>
                 <span

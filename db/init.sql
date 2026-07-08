@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS expenses (
   id INT AUTO_INCREMENT PRIMARY KEY,
   description VARCHAR(255) NOT NULL,
   amount DECIMAL(10,2) NOT NULL,
+  date DATE NOT NULL,
   category_id INT NOT NULL,
   payer_name VARCHAR(100) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -35,20 +36,20 @@ INSERT INTO categories (name) VALUES
   ('Utilities')
 ON DUPLICATE KEY UPDATE name=name;
 
--- Seed expenses
-INSERT INTO expenses (description, amount, category_id, payer_name) VALUES
-  ('Team Lunch at Italian Restaurant', 1500.50, 1, 'John Doe'),
-  ('Grab to Client Meeting', 350.00, 2, 'Jane Smith'),
-  ('Office Supplies - Pens and Paper', 450.75, 3, 'Mike Johnson'),
-  ('Team Building Dinner', 2800.00, 1, 'Sarah Lee'),
-  ('Taxi to Airport', 800.00, 2, 'John Doe'),
-  ('Coffee and Snacks for Meeting', 250.25, 1, 'Emily Chen'),
-  ('Printer Ink Cartridges', 680.00, 3, 'Mike Johnson'),
-  ('Uber for Site Visit', 420.50, 2, 'Jane Smith'),
-  ('Client Lunch Meeting', 1850.00, 1, 'Sarah Lee'),
-  ('Office Cleaning Supplies', 320.00, 3, 'Emily Chen'),
-  ('Team Movie Night', 1200.00, 4, 'John Doe'),
-  ('Internet Bill', 2500.00, 5, 'Mike Johnson'),
-  ('Breakfast Meeting with Client', 580.00, 1, 'Jane Smith'),
-  ('Bus Tickets for Conference', 150.00, 2, 'Sarah Lee'),
-  ('Electricity Bill', 3200.00, 5, 'Emily Chen');
+-- Seed expenses (Updated to include a default date so this doesn't crash)
+INSERT INTO expenses (description, amount, date, category_id, payer_name) VALUES
+  ('Team Lunch at Italian Restaurant', 1500.50, '2024-01-10', 1, 'John Doe'),
+  ('Grab to Client Meeting', 350.00, '2024-01-11', 2, 'Jane Smith'),
+  ('Office Supplies - Pens and Paper', 450.75, '2024-01-12', 3, 'Mike Johnson'),
+  ('Team Building Dinner', 2800.00, '2024-01-15', 1, 'Sarah Lee'),
+  ('Taxi to Airport', 800.00, '2024-01-16', 2, 'John Doe'),
+  ('Coffee and Snacks for Meeting', 250.25, '2024-01-17', 1, 'Emily Chen'),
+  ('Printer Ink Cartridges', 680.00, '2024-01-18', 3, 'Mike Johnson'),
+  ('Uber for Site Visit', 420.50, '2024-01-19', 2, 'Jane Smith'),
+  ('Client Lunch Meeting', 1850.00, '2024-01-20', 1, 'Sarah Lee'),
+  ('Office Cleaning Supplies', 320.00, '2024-01-21', 3, 'Emily Chen'),
+  ('Team Movie Night', 1200.00, '2024-01-22', 4, 'John Doe'),
+  ('Internet Bill', 2500.00, '2024-01-23', 5, 'Mike Johnson'),
+  ('Breakfast Meeting with Client', 580.00, '2024-01-24', 1, 'Jane Smith'),
+  ('Bus Tickets for Conference', 150.00, '2024-01-25', 2, 'Sarah Lee'),
+  ('Electricity Bill', 3200.00, '2024-01-26', 5, 'Emily Chen');
